@@ -15,7 +15,7 @@
 | Refusal accuracy | 80.0% |
 | Answerable correctness | 96.8% |
 | Latency p50 (ms) | 1 |
-| Latency p95 (ms) | 2 |
+| Latency p95 (ms) | 7 |
 | Prompt tokens | null |
 | Completion tokens | null |
 | Est. cost USD | n/a |

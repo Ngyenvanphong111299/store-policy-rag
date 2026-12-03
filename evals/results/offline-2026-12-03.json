@@ -11,10 +11,10 @@
     "refusalAccuracy": 0.8,
     "answerableCorrect": 0.9682539682539683,
     "latencyP50Ms": 1,
-    "latencyP95Ms": 2,
+    "latencyP95Ms": 7,
     "usage": null,
     "estimatedCostUsd": null,
-    "stampedAt": "2026-12-03T06-00-13-320Z",
+    "stampedAt": "2026-12-03T06-02-48-334Z",
     "failures": [
       {
         "id": "hard-mh-01",
@@ -49,7 +49,7 @@
         "failures": [
           "answer/refusal incorrect"
         ],
-        "latencyMs": 0,
+        "latencyMs": 1,
         "estimatedCostUsd": null
       },
       {
@@ -94,7 +94,7 @@
         "failures": [
           "answer/refusal incorrect"
         ],
-        "latencyMs": 1,
+        "latencyMs": 5,
         "estimatedCostUsd": null
       },
       {
@@ -157,7 +157,7 @@
           "citation incorrect or missing",
           "answer/refusal incorrect"
         ],
-        "latencyMs": 0,
+        "latencyMs": 5,
         "estimatedCostUsd": null
       },
       {
@@ -196,7 +196,7 @@
           "citation incorrect or missing",
           "answer/refusal incorrect"
         ],
-        "latencyMs": 0,
+        "latencyMs": 7,
         "estimatedCostUsd": null
       }
     ]
@@ -301,7 +301,7 @@
         "shipping"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 6,
       "estimatedCostUsd": null
     },
     {
@@ -377,7 +377,7 @@
         "shipping"
       ],
       "failures": [],
-      "latencyMs": 2,
+      "latencyMs": 3,
       "estimatedCostUsd": null
     },
     {
@@ -420,7 +420,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 2,
       "estimatedCostUsd": null
     },
     {
@@ -490,7 +490,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 2,
       "estimatedCostUsd": null
     },
     {
@@ -533,7 +533,7 @@
         "warranty"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -610,7 +610,7 @@
         "faq"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 7,
       "estimatedCostUsd": null
     },
     {
@@ -645,7 +645,7 @@
         "faq"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -671,7 +671,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -789,7 +789,7 @@
         "VD-RET-05"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -925,7 +925,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -967,7 +967,7 @@
         "warranty"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 6,
       "estimatedCostUsd": null
     },
     {
@@ -1045,7 +1045,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1192,7 +1192,7 @@
         "ingredients-allergens"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 7,
       "estimatedCostUsd": null
     },
     {
@@ -1219,7 +1219,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -1256,7 +1256,7 @@
         "VD-KIT-18"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -1301,7 +1301,7 @@
         "ingredients-allergens"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1339,7 +1339,7 @@
         "VD-MIN-20"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1377,7 +1377,7 @@
         "shipping"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1415,7 +1415,7 @@
         "ingredients-allergens"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -1461,7 +1461,7 @@
         "VD-KIT-18"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1545,7 +1545,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -1583,7 +1583,7 @@
         "VD-CLR-01"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -1618,7 +1618,7 @@
         "ingredients-allergens"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1656,7 +1656,7 @@
         "VD-SPF-11"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1731,7 +1731,7 @@
         "VD-MSK-14"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -1761,7 +1761,7 @@
         "VD-KIT-18"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -1791,7 +1791,7 @@
         "VD-KIT-18"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1837,7 +1837,7 @@
         "VD-PEP-06"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -1857,7 +1857,7 @@
         "VD-MOI-09"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -1876,7 +1876,7 @@
         "warranty"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 6,
       "estimatedCostUsd": null
     },
     {
@@ -1918,7 +1918,7 @@
         "VD-EYE-13"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -2047,7 +2047,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 6,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -2082,7 +2082,7 @@
         "warranty"
       ],
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -2211,7 +2211,7 @@
         "shipping"
       ],
       "failures": [],
-      "latencyMs": 5,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -2241,7 +2241,7 @@
         "shipping"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -2315,7 +2315,7 @@
         "VD-KIT-18"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -2380,7 +2380,7 @@
       "failures": [
         "answer/refusal incorrect"
       ],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -2425,7 +2425,7 @@
       "failures": [
         "answer/refusal incorrect"
       ],
-      "latencyMs": 1,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -2462,7 +2462,7 @@
         "returns"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -2548,7 +2548,7 @@
         "shipping"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -2640,7 +2640,7 @@
         "VD-KIT-18"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 7,
       "estimatedCostUsd": null
     },
     {
@@ -2732,7 +2732,7 @@
         "VD-OIL-16"
       ],
       "failures": [],
-      "latencyMs": 1,
+      "latencyMs": 0,
       "estimatedCostUsd": null
     },
     {
@@ -2778,7 +2778,7 @@
         "shipping"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 1,
       "estimatedCostUsd": null
     },
     {
@@ -2823,7 +2823,7 @@
         "faq"
       ],
       "failures": [],
-      "latencyMs": 0,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -2928,7 +2928,7 @@
         "citation incorrect or missing",
         "answer/refusal incorrect"
       ],
-      "latencyMs": 0,
+      "latencyMs": 5,
       "estimatedCostUsd": null
     },
     {
@@ -2988,7 +2988,7 @@
         "citation incorrect or missing",
         "answer/refusal incorrect"
       ],
-      "latencyMs": 0,
+      "latencyMs": 7,
       "estimatedCostUsd": null
     }
   ]

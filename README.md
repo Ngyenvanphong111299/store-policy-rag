@@ -59,7 +59,7 @@ Design notes live in [`docs/retrieval-design.md`](docs/retrieval-design.md).
 ## How to run
 
 ```bash
-npm install --legacy-peer-deps
+npm ci --legacy-peer-deps    # or: npm install --legacy-peer-deps
 cp .env.example .env.local
 # optional: set MINIMAX_API_KEY (or GEMINI_API_KEY with LLM_PROVIDER=gemini)
 npm run dev                  # http://localhost:3000
@@ -115,27 +115,31 @@ Deploy as a standard Next.js app. Set `MINIMAX_API_KEY` (and optionally `LLM_PRO
 
 ## Evals (measured)
 
-### Offline (CI) — measured in this repo
+Side-by-side on the same 78-case suite (`k=5`, 2026-12-03). Offline is what CI gates; MiniMax was measured by the owner (~13:07 Asia/Saigon) against `MiniMax-M3.1-Flash` at `https://api.minimax.io/v1`.
 
-**Mode:** offline · **Model:** `extractive-offline-v1` · **Date:** 2026-12-03 · **k:** 5 · **Cases:** 78 (60 original + 18 harder)
+| Metric | Offline (`extractive-offline-v1`) | MiniMax (`MiniMax-M3.1-Flash`) |
+| --- | ---: | ---: |
+| Retrieval hit@5 | 100.0% | 100.0% |
+| Citation correctness | 96.2% | 92.3% |
+| Answer correctness | 93.6% | 79.5% |
+| Refusal accuracy (unanswerable) | 80.0% | 60.0% |
+| Answerable correctness | 96.8% | 84.1% |
+| Latency p50 / p95 | 1 ms / 7 ms | 1601 ms / 4192 ms |
+| Tokens (prompt + completion) | n/a | 83,135 total (78,328 + 4,807) |
+| Est. cost (full run) | n/a | **$0.0146** |
 
-| Metric | Result |
-| --- | --- |
-| Retrieval hit@5 (cases with expected docs) | **100.0%** |
-| Citation correctness | **96.2%** |
-| Answer correctness | **93.6%** |
-| Refusal accuracy (unanswerable) | **80.0%** |
-| Answerable correctness | **96.8%** |
-| Latency p50 / p95 | **1 ms / 2 ms** |
+Raw artifacts:
 
-Raw output: [`evals/results/latest.json`](evals/results/latest.json) · [`evals/results/latest.md`](evals/results/latest.md).
+- Offline: [`evals/results/latest.json`](evals/results/latest.json) · [`evals/results/latest.md`](evals/results/latest.md) · [`evals/results/offline-2026-12-03.json`](evals/results/offline-2026-12-03.json)
+- MiniMax: [`evals/results/minimax-2026-12-03.json`](evals/results/minimax-2026-12-03.json) · [`evals/results/minimax-2026-12-03.md`](evals/results/minimax-2026-12-03.md)
 
-Harder cases (multi-hop, near-miss SKUs, prompt injection, ambiguous “best product?”) intentionally pull offline mode below a perfect score. Example failures this run: `hard-mh-01`, `hard-mh-02`, `hard-amb-02`, `hard-amb-03`, `hard-edge-01`.
+**Caveats (MiniMax run):** First pass hit HTTP 429 on 4 cases (API plan rate limit). Those cases were re-run at concurrency 1; the numbers above have **0 provider errors**. Resume-safe checkpoints + retries remain the expected path for keyed machines.
 
-### MiniMax results: pending measured run
+**Main weakness — refusal on unanswerable / ambiguous questions (60%):** MiniMax often answers partially from nearby catalog/policy text instead of refusing. Failing case ids from the measured report: `unans-05`, `unans-06`, `hard-amb-01`, `hard-amb-02`, `hard-amb-03`, `hard-amb-04`. Next steps (not done in this commit): stricter refusal prompt language, and/or a retrieval-confidence threshold that forces “I don’t know” when the top chunks do not clearly resolve the ask.
 
-> **PLACEHOLDER — do not invent numbers.**  
-> This Cloud Agent run did **not** have `MINIMAX_API_KEY`. The owner should run the command below on a keyed machine and paste the metrics table into this section (date, model id, hit@k, citation, answer, refusal, latency p50/p95, token usage / estimated USD cost).
+Offline residual failures this suite: `hard-mh-01`, `hard-mh-02`, `hard-amb-02`, `hard-amb-03`, `hard-edge-01`.
+
+Re-run MiniMax locally:
 
 ```bash
 # From repo root, with MINIMAX_API_KEY set in the environment or .env.local:
@@ -145,12 +149,7 @@ export MINIMAX_API_KEY=...          # required
 npm run eval:minimax
 ```
 
-Writes:
-
-- `evals/results/minimax-YYYY-MM-DD.json`
-- `evals/results/minimax-YYYY-MM-DD.md`
-
-Resume-safe (checkpoint `.checkpoint-minimax.json`), concurrency 2, timeouts + exponential backoff on 429/5xx. Clear exit code `2` if the key is missing.
+Writes `evals/results/minimax-YYYY-MM-DD.{json,md}`. Resume-safe (`.checkpoint-minimax.json`), default concurrency 2, timeouts + exponential backoff on 429/5xx. Exit code `2` if the key is missing.
 
 ### Failure case → fix (historical)
 
@@ -171,7 +170,7 @@ Early offline runs failed **`faq-04`** when the grader required `zinc` while ext
 
 ## Next steps
 
-- Paste measured MiniMax eval table after the keyed run
+- Tighten MiniMax refusal on ambiguous / unanswerable asks (prompt + confidence gate); remeasure refusal accuracy
 - Optional Gemini embedding channel behind a flag for A/B retrieval evals
 - Conversation memory + “compare these two serums” tool
 - Stream tokens in the UI when using MiniMax
