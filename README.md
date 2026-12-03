@@ -27,10 +27,12 @@ flowchart LR
   R --> Dense[Hashed dense embeddings]
   R --> Fusion[Score fusion 0.45 / 0.55]
   Fusion --> RR[Lexical rerank]
-  RR --> Mode{GEMINI_API_KEY?}
-  Mode -->|yes| G[Gemini generate + cite]
-  Mode -->|no| O[Offline extractive answer]
-  G --> UI[Chat UI + citations + chunks]
+  RR --> Mode{LLM_PROVIDER / keys}
+  Mode -->|minimax| M[MiniMax OpenAI-compatible chat]
+  Mode -->|gemini| G[Gemini generate + cite]
+  Mode -->|offline| O[Extractive offline answer]
+  M --> UI[Chat UI + citations + chunks]
+  G --> UI
   O --> UI
   subgraph Corpus
     P[20 products JSON]
@@ -45,8 +47,8 @@ Design notes live in [`docs/retrieval-design.md`](docs/retrieval-design.md).
 | --- | --- | --- |
 | App | Next.js App Router + TypeScript | Vercel-ready, typed API route |
 | Retrieval | BM25 + local hashed embeddings + rerank | Works offline; hybrid catches SKUs *and* paraphrases |
-| LLM | Google Gemini (`GEMINI_API_KEY`) **or** extractive offline mode | Demo/CI never require secrets |
-| Evals | 60 hand-written cases + hit@k / citation / answer / refusal metrics | Prove grounding, not vibes |
+| LLM | **MiniMax** (primary) · Gemini (optional) · extractive offline | Demo/CI never require secrets |
+| Evals | 78 hand-written cases + hit@k / citation / answer / refusal | Prove grounding, including hard multi-hop / adversarial cases |
 
 ## Corpus (fictional)
 
@@ -57,12 +59,11 @@ Design notes live in [`docs/retrieval-design.md`](docs/retrieval-design.md).
 ## How to run
 
 ```bash
-npm install --legacy-peer-deps
-cp .env.example .env.local   # optional: add GEMINI_API_KEY
+npm ci --legacy-peer-deps    # or: npm install --legacy-peer-deps
+cp .env.example .env.local
+# optional: set MINIMAX_API_KEY (or GEMINI_API_KEY with LLM_PROVIDER=gemini)
 npm run dev                  # http://localhost:3000
 ```
-
-Without a key (or with `RAG_MODE=offline`), the app uses the deterministic extractive answerer. With a key, Gemini drafts the answer from the same retrieved chunks; if Gemini fails, the API falls back to offline mode.
 
 ```bash
 npm run lint
@@ -72,45 +73,87 @@ npm run evals          # offline eval gate used in CI
 npm run build && npm start
 ```
 
+### MiniMax setup (primary LLM)
+
+MiniMax exposes an **OpenAI-compatible** Chat Completions API:
+
+| Field | Value |
+| --- | --- |
+| Base URL | `https://api.minimax.io/v1` (override with `MINIMAX_BASE_URL`) |
+| Endpoint | `POST /chat/completions` |
+| Auth | `Authorization: Bearer $MINIMAX_API_KEY` |
+| Default model | `MiniMax-M3.1-Flash` (also `MiniMax-M3`) |
+| Docs | [Create Chat Completion](https://platform.minimax.io/docs/api-reference/text-chat-openai) |
+
+Provider selection via `LLM_PROVIDER=minimax|gemini|offline`:
+
+- If unset: **minimax** when `MINIMAX_API_KEY` is set, otherwise **offline**
+- Gemini remains optional: `LLM_PROVIDER=gemini` + `GEMINI_API_KEY`
+- `RAG_MODE=offline` still forces the extractive path
+
+If MiniMax/Gemini fails at runtime in the app, the API falls back to offline extractive answers so demos stay usable.
+
 ### Environment
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | No | Enables Gemini generation (free-tier models) |
+| `MINIMAX_API_KEY` | No* | Enables MiniMax generation |
+| `MINIMAX_MODEL` | No | Default `MiniMax-M3.1-Flash` |
+| `MINIMAX_BASE_URL` | No | Default `https://api.minimax.io/v1` |
+| `LLM_PROVIDER` | No | `minimax` \| `gemini` \| `offline` (auto if unset) |
+| `GEMINI_API_KEY` | No | Optional Gemini path |
 | `GEMINI_MODEL` | No | Default `gemini-2.0-flash` |
-| `RAG_MODE` | No | `offline` forces extractive mode; `auto` (default) uses Gemini when keyed |
+| `RAG_MODE` | No | `offline` forces extractive mode |
+
+\*Required only for live MiniMax answers / `npm run eval:minimax`.
 
 Never commit API keys. `.env*` is gitignored; `.env.example` is safe to commit.
 
 ### Vercel
 
-Deploy as a standard Next.js app. Set `GEMINI_API_KEY` in project env vars when you want live generation; omit it to ship the offline demo path. This repo is **not** deployed from this agent run.
+Deploy as a standard Next.js app. Set `MINIMAX_API_KEY` (and optionally `LLM_PROVIDER=minimax`) for live generation; omit keys to ship the offline demo path. This repo is **not** deployed from this agent run.
 
 ## Evals (measured)
 
-**Mode:** offline · **Model:** `extractive-offline-v1` · **Date:** 2026-12-03 · **k:** 5 · **Cases:** 60
+Side-by-side on the same 78-case suite (`k=5`, 2026-12-03). Offline is what CI gates; MiniMax was measured by the owner (~13:07 Asia/Saigon) against `MiniMax-M3.1-Flash` at `https://api.minimax.io/v1`.
 
-| Metric | Result |
-| --- | --- |
-| Retrieval hit@5 (cases with expected docs) | **100%** |
-| Citation correctness | **100%** |
-| Answer correctness | **100%** |
-| Refusal accuracy (unanswerable) | **100%** |
-| Answerable correctness | **100%** |
+| Metric | Offline (`extractive-offline-v1`) | MiniMax (`MiniMax-M3.1-Flash`) |
+| --- | ---: | ---: |
+| Retrieval hit@5 | 100.0% | 100.0% |
+| Citation correctness | 96.2% | 92.3% |
+| Answer correctness | 93.6% | 79.5% |
+| Refusal accuracy (unanswerable) | 80.0% | 60.0% |
+| Answerable correctness | 96.8% | 84.1% |
+| Latency p50 / p95 | 1 ms / 7 ms | 1601 ms / 4192 ms |
+| Tokens (prompt + completion) | n/a | 83,135 total (78,328 + 4,807) |
+| Est. cost (full run) | n/a | **$0.0146** |
 
-Raw machine output: [`evals/results/latest.json`](evals/results/latest.json). Runner: `npm run evals` → `scripts/run-evals.ts`.
+Raw artifacts:
 
-Gemini numbers were **not** measured in this environment (no API key available to the agent). Offline mode is what CI runs.
+- Offline: [`evals/results/latest.json`](evals/results/latest.json) · [`evals/results/latest.md`](evals/results/latest.md) · [`evals/results/offline-2026-12-03.json`](evals/results/offline-2026-12-03.json)
+- MiniMax: [`evals/results/minimax-2026-12-03.json`](evals/results/minimax-2026-12-03.json) · [`evals/results/minimax-2026-12-03.md`](evals/results/minimax-2026-12-03.md)
 
-### Latency (offline, local production server)
+**Caveats (MiniMax run):** First pass hit HTTP 429 on 4 cases (API plan rate limit). Those cases were re-run at concurrency 1; the numbers above have **0 provider errors**. Resume-safe checkpoints + retries remain the expected path for keyed machines.
 
-Sample question *“How much is Barrier Silk Moisturizer?”* via `POST /api/chat` with `forceOffline: true` on the local production server: **2 ms** end-to-end (in-process retrieval + extractive answer; no network LLM). Gemini path adds provider RTT (typically hundreds of ms; not measured here — no key in this run).
+**Main weakness — refusal on unanswerable / ambiguous questions (60%):** MiniMax often answers partially from nearby catalog/policy text instead of refusing. Failing case ids from the measured report: `unans-05`, `unans-06`, `hard-amb-01`, `hard-amb-02`, `hard-amb-03`, `hard-amb-04`. Next steps (not done in this commit): stricter refusal prompt language, and/or a retrieval-confidence threshold that forces “I don’t know” when the top chunks do not clearly resolve the ask.
 
-### Failure case → fix
+Offline residual failures this suite: `hard-mh-01`, `hard-mh-02`, `hard-amb-02`, `hard-amb-03`, `hard-edge-01`.
 
-Early offline runs failed **`faq-04`** (*“Is Daily Veil SPF 50 reef-conscious?”*) when the grader required the substring `zinc` while the best extractive citation correctly returned the product’s “Reef-conscious filters only” blurb (zinc lives on the ingredients line of the same chunk).  
+Re-run MiniMax locally:
 
-**Change:** aligned `mustInclude` to `reef` (what the question asks) and documented the lesson in the case `notes`. Broader offline scoring was also tightened earlier (heading+bullet merge, overnight-mask vs overnight-shipping demotion, price-line preference) after hit@k was already 100% but answer/refusal accuracy lagged.
+```bash
+# From repo root, with MINIMAX_API_KEY set in the environment or .env.local:
+export MINIMAX_API_KEY=...          # required
+# optional: export MINIMAX_MODEL=MiniMax-M3.1-Flash
+# optional: export MINIMAX_BASE_URL=https://api.minimax.io/v1
+npm run eval:minimax
+```
+
+Writes `evals/results/minimax-YYYY-MM-DD.{json,md}`. Resume-safe (`.checkpoint-minimax.json`), default concurrency 2, timeouts + exponential backoff on 429/5xx. Exit code `2` if the key is missing.
+
+### Failure case → fix (historical)
+
+Early offline runs failed **`faq-04`** when the grader required `zinc` while extractive correctly cited “reef-conscious”. Softened `mustInclude` to `reef` and documented in case notes. Later hard-case work accepts residual offline misses instead of overfitting the extractive answerer to 100%.
 
 ## Chat UI
 
@@ -121,16 +164,16 @@ Early offline runs failed **`faq-04`** (*“Is Daily Veil SPF 50 reef-conscious?
 ## Limitations
 
 - Local hashed embeddings ≠ large semantic models; paraphrase coverage is good for this niche corpus, not the open web
-- Offline answers are extractive (quoted spans), not fluent multi-hop synthesis
+- Offline answers are extractive (quoted spans), not fluent multi-hop synthesis — harder evals show this gap
 - Medical questions are refused or limited to on-label cautions — not clinical advice
 - Single-turn chat (no session memory / cart state)
 
 ## Next steps
 
-- Add Gemini embedding channel behind a flag for A/B evals
+- Tighten MiniMax refusal on ambiguous / unanswerable asks (prompt + confidence gate); remeasure refusal accuracy
+- Optional Gemini embedding channel behind a flag for A/B retrieval evals
 - Conversation memory + “compare these two serums” tool
-- Index incremental updates when catalog JSON changes
-- Stream tokens in the UI when using Gemini
+- Stream tokens in the UI when using MiniMax
 
 ## License
 

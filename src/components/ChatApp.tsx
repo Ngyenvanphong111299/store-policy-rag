@@ -63,9 +63,24 @@ export default function ChatApp() {
   useEffect(() => {
     fetch("/api/chat")
       .then((r) => r.json())
-      .then((d: { mode: string; hasGeminiKey: boolean }) => {
-        setServerMode(d.hasGeminiKey ? `gemini (${d.mode})` : "offline");
-      })
+      .then(
+        (d: {
+          mode: string;
+          hasMinimaxKey?: boolean;
+          hasGeminiKey?: boolean;
+          llmProvider?: string;
+        }) => {
+          const keys = [
+            d.hasMinimaxKey ? "minimax-key" : null,
+            d.hasGeminiKey ? "gemini-key" : null,
+          ]
+            .filter(Boolean)
+            .join("+");
+          setServerMode(
+            `${d.mode}${keys ? ` · ${keys}` : ""}${d.llmProvider ? ` · ${d.llmProvider}` : ""}`,
+          );
+        },
+      )
       .catch(() => setServerMode("unknown"));
   }, []);
 

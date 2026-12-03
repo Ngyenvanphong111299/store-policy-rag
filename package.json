@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "evals": "tsx scripts/run-evals.ts"
+    "evals": "tsx scripts/run-evals.ts --mode offline",
+    "eval:minimax": "tsx scripts/run-evals.ts --mode minimax --concurrency 2",
+    "eval:gemini": "tsx scripts/run-evals.ts --mode gemini --concurrency 2"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
