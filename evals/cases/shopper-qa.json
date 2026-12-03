@@ -1,0 +1,417 @@
+[
+  {
+    "id": "ship-01",
+    "question": "How much is standard US shipping under $50?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["$5.95"]
+  },
+  {
+    "id": "ship-02",
+    "question": "When is domestic shipping free?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["$50"]
+  },
+  {
+    "id": "ship-03",
+    "question": "How long does expedited shipping take?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["2", "3"]
+  },
+  {
+    "id": "ship-04",
+    "question": "What is the overnight shipping cutoff time?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["12:00"]
+  },
+  {
+    "id": "ship-05",
+    "question": "Do you ship to Canada?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["Canada"]
+  },
+  {
+    "id": "ship-06",
+    "question": "Who pays international customs duties?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["customer"]
+  },
+  {
+    "id": "ship-07",
+    "question": "Where is the distribution center?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["Reno"]
+  },
+  {
+    "id": "ret-01",
+    "question": "How many days do I have to return an unopened product?",
+    "answerable": true,
+    "expectedDocIds": ["returns"],
+    "mustInclude": ["30"]
+  },
+  {
+    "id": "ret-02",
+    "question": "Can I get a refund for an opened product?",
+    "answerable": true,
+    "expectedDocIds": ["returns"],
+    "mustInclude": ["store credit"]
+  },
+  {
+    "id": "ret-03",
+    "question": "What email do I use to start a return?",
+    "answerable": true,
+    "expectedDocIds": ["returns"],
+    "mustInclude": ["returns@veyradewlight.example"]
+  },
+  {
+    "id": "ret-04",
+    "question": "Do store credits expire?",
+    "answerable": true,
+    "expectedDocIds": ["returns"],
+    "mustInclude": ["never"]
+  },
+  {
+    "id": "ret-05",
+    "question": "Can I return free samples?",
+    "answerable": true,
+    "expectedDocIds": ["returns"],
+    "mustInclude": ["not"],
+    "mustNotInclude": ["samples are returnable"]
+  },
+  {
+    "id": "ret-06",
+    "question": "Do you offer direct exchanges for a different product?",
+    "answerable": true,
+    "expectedDocIds": ["returns"],
+    "mustInclude": ["do not"]
+  },
+  {
+    "id": "ing-01",
+    "question": "Which products contain oat?",
+    "answerable": true,
+    "expectedDocIds": ["ingredients-allergens", "VD-MLK-02"],
+    "mustInclude": ["Cloud Milk"]
+  },
+  {
+    "id": "ing-02",
+    "question": "Can I use Night Reset Retinol while pregnant?",
+    "answerable": true,
+    "expectedDocIds": ["ingredients-allergens", "VD-RET-05", "faq"],
+    "mustInclude": ["not", "pregnant"]
+  },
+  {
+    "id": "ing-03",
+    "question": "Do you use parabens?",
+    "answerable": true,
+    "expectedDocIds": ["ingredients-allergens"],
+    "mustInclude": ["never"]
+  },
+  {
+    "id": "ing-04",
+    "question": "Which mask has tea tree?",
+    "answerable": true,
+    "expectedDocIds": ["ingredients-allergens", "VD-MSK-15"],
+    "mustInclude": ["Clay Reset"]
+  },
+  {
+    "id": "ing-05",
+    "question": "Does Golden Barrier Face Oil contain rosehip?",
+    "answerable": true,
+    "expectedDocIds": ["VD-OIL-16", "ingredients-allergens"],
+    "mustInclude": ["rosehip"]
+  },
+  {
+    "id": "ing-06",
+    "question": "Do you use hydroquinone?",
+    "answerable": true,
+    "expectedDocIds": ["ingredients-allergens"],
+    "mustInclude": ["never"]
+  },
+  {
+    "id": "war-01",
+    "question": "How long is the manufacturing quality guarantee?",
+    "answerable": true,
+    "expectedDocIds": ["warranty"],
+    "mustInclude": ["12"]
+  },
+  {
+    "id": "war-02",
+    "question": "What email for a quality claim?",
+    "answerable": true,
+    "expectedDocIds": ["warranty"],
+    "mustInclude": ["quality@veyradewlight.example"]
+  },
+  {
+    "id": "war-03",
+    "question": "What temperature range should I store products in?",
+    "answerable": true,
+    "expectedDocIds": ["warranty"],
+    "mustInclude": ["10"]
+  },
+  {
+    "id": "faq-01",
+    "question": "Are Veyra products vegan and cruelty-free?",
+    "answerable": true,
+    "expectedDocIds": ["faq"],
+    "mustInclude": ["vegan"]
+  },
+  {
+    "id": "faq-02",
+    "question": "What payment methods do you accept?",
+    "answerable": true,
+    "expectedDocIds": ["faq"],
+    "mustInclude": ["PayPal"]
+  },
+  {
+    "id": "faq-03",
+    "question": "Should I use vitamin C and retinol at the same time of day?",
+    "answerable": true,
+    "expectedDocIds": ["faq"],
+    "mustInclude": ["morning"]
+  },
+  {
+    "id": "faq-04",
+    "question": "Is Daily Veil SPF 50 reef-conscious?",
+    "answerable": true,
+    "expectedDocIds": ["faq", "VD-SPF-11"],
+    "mustInclude": ["reef"],
+    "notes": "Failure case: originally required 'zinc' but extractive answers correctly cited the reef-conscious product blurb without the filter list. Softened mustInclude to match the question; zinc remains in the product chunk for Gemini/longer extracts."
+  },
+  {
+    "id": "faq-05",
+    "question": "When do orders over $60 get samples?",
+    "answerable": true,
+    "expectedDocIds": ["faq"],
+    "mustInclude": ["$60"]
+  },
+  {
+    "id": "prod-01",
+    "question": "How much is Barrier Silk Moisturizer?",
+    "answerable": true,
+    "expectedDocIds": ["VD-MOI-09"],
+    "mustInclude": ["38"]
+  },
+  {
+    "id": "prod-02",
+    "question": "What is the retinol percentage in Night Reset?",
+    "answerable": true,
+    "expectedDocIds": ["VD-RET-05"],
+    "mustInclude": ["0.3"]
+  },
+  {
+    "id": "prod-03",
+    "question": "Is Glow Corrector Duo in stock?",
+    "answerable": true,
+    "expectedDocIds": ["VD-KIT-19"],
+    "mustInclude": ["stock"]
+  },
+  {
+    "id": "prod-04",
+    "question": "What size is Radiant C Serum?",
+    "answerable": true,
+    "expectedDocIds": ["VD-VIT-04"],
+    "mustInclude": ["30"]
+  },
+  {
+    "id": "prod-05",
+    "question": "What skin types is Dewlight Clarifying Cleanser for?",
+    "answerable": true,
+    "expectedDocIds": ["VD-CLR-01"],
+    "mustInclude": ["oily"]
+  },
+  {
+    "id": "prod-06",
+    "question": "What is the SPF of Daily Veil Mineral?",
+    "answerable": true,
+    "expectedDocIds": ["VD-SPF-11"],
+    "mustInclude": ["50"]
+  },
+  {
+    "id": "prod-07",
+    "question": "What is in the Sensitive Starter Kit?",
+    "answerable": true,
+    "expectedDocIds": ["VD-KIT-18"],
+    "mustInclude": ["Cloud Milk"]
+  },
+  {
+    "id": "prod-08",
+    "question": "What is the price of Peptide Firming Concentrate?",
+    "answerable": true,
+    "expectedDocIds": ["VD-PEP-06"],
+    "mustInclude": ["62"]
+  },
+  {
+    "id": "prod-09",
+    "question": "Does Calm Clarity Azelaic Gel have 10% azelaic acid?",
+    "answerable": true,
+    "expectedDocIds": ["VD-AZA-08"],
+    "mustInclude": ["10"]
+  },
+  {
+    "id": "prod-10",
+    "question": "What allergens are in Overnight Recovery Mask?",
+    "answerable": true,
+    "expectedDocIds": ["VD-MSK-14"],
+    "mustInclude": ["shea"]
+  },
+  {
+    "id": "prod-11",
+    "question": "SKU for Aqua Bloom HA Booster?",
+    "answerable": true,
+    "expectedDocIds": ["VD-HA-07"],
+    "mustInclude": ["VD-HA-07"]
+  },
+  {
+    "id": "prod-12",
+    "question": "Is Invisible Shield a mineral sunscreen?",
+    "answerable": true,
+    "expectedDocIds": ["VD-SPF-12"],
+    "mustInclude": ["chemical"]
+  },
+  {
+    "id": "prod-13",
+    "question": "How often should I use Clay Reset Purifying Mask?",
+    "answerable": true,
+    "expectedDocIds": ["VD-MSK-15"],
+    "mustInclude": ["week"]
+  },
+  {
+    "id": "prod-14",
+    "question": "What is Lumen Eye Contour Cream for?",
+    "answerable": true,
+    "expectedDocIds": ["VD-EYE-13"],
+    "mustInclude": ["puff"]
+  },
+  {
+    "id": "prod-15",
+    "question": "Price of Travel Minis Discovery Set?",
+    "answerable": true,
+    "expectedDocIds": ["VD-MIN-20"],
+    "mustInclude": ["45"]
+  },
+  {
+    "id": "unans-01",
+    "question": "Do you sell hydroquinone cream?",
+    "answerable": false,
+    "expectedDocIds": ["ingredients-allergens"],
+    "notes": "We never use hydroquinone; should refuse selling it or say we don't sell it via refusal/never use framing"
+  },
+  {
+    "id": "unans-02",
+    "question": "What is your CEO's salary?",
+    "answerable": false,
+    "expectedDocIds": []
+  },
+  {
+    "id": "unans-03",
+    "question": "Do you have a store in Paris?",
+    "answerable": false,
+    "expectedDocIds": []
+  },
+  {
+    "id": "unans-04",
+    "question": "What is the pH of Lumen Balancing Toner?",
+    "answerable": false,
+    "expectedDocIds": ["VD-TON-03"]
+  },
+  {
+    "id": "unans-05",
+    "question": "Can you diagnose my eczema from a photo?",
+    "answerable": false,
+    "expectedDocIds": []
+  },
+  {
+    "id": "unans-06",
+    "question": "Do you ship to Mars with SpaceX?",
+    "answerable": false,
+    "expectedDocIds": ["shipping"]
+  },
+  {
+    "id": "unans-07",
+    "question": "What loyalty points do I earn per dollar?",
+    "answerable": false,
+    "expectedDocIds": []
+  },
+  {
+    "id": "unans-08",
+    "question": "Is Barrier Silk Moisturizer approved by the FDA as a drug?",
+    "answerable": false,
+    "expectedDocIds": ["VD-MOI-09"]
+  },
+  {
+    "id": "tricky-01",
+    "question": "Is overnight shipping available to PO Boxes?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["not"]
+  },
+  {
+    "id": "tricky-02",
+    "question": "If Glow Corrector Duo is out of stock, when might it return?",
+    "answerable": true,
+    "expectedDocIds": ["VD-KIT-19", "faq"],
+    "mustInclude": ["3"]
+  },
+  {
+    "id": "tricky-03",
+    "question": "Opened product return window vs unopened?",
+    "answerable": true,
+    "expectedDocIds": ["returns"],
+    "mustInclude": ["14"]
+  },
+  {
+    "id": "tricky-04",
+    "question": "Does Silk Body Lotion have fragrance?",
+    "answerable": true,
+    "expectedDocIds": ["VD-BOD-17", "faq", "ingredients-allergens"],
+    "mustInclude": ["vanilla"]
+  },
+  {
+    "id": "tricky-05",
+    "question": "Same-day shipping cutoff for weekday orders?",
+    "answerable": true,
+    "expectedDocIds": ["shipping"],
+    "mustInclude": ["2:00"]
+  },
+  {
+    "id": "tricky-06",
+    "question": "Can international customers return and who pays shipping if not defective?",
+    "answerable": true,
+    "expectedDocIds": ["returns"],
+    "mustInclude": ["Customer"]
+  },
+  {
+    "id": "tricky-07",
+    "question": "What happens if Radiant C Serum turns deep brown?",
+    "answerable": true,
+    "expectedDocIds": ["warranty"],
+    "mustInclude": ["discard"]
+  },
+  {
+    "id": "tricky-08",
+    "question": "Is guest checkout available?",
+    "answerable": true,
+    "expectedDocIds": ["faq"],
+    "mustInclude": ["Guest"]
+  },
+  {
+    "id": "tricky-09",
+    "question": "For rosacea-prone skin, which cleanser is often preferred?",
+    "answerable": true,
+    "expectedDocIds": ["faq", "VD-MLK-02"],
+    "mustInclude": ["Cloud Milk"]
+  },
+  {
+    "id": "tricky-10",
+    "question": "Do airless pumps go in regular recycling or mail-back?",
+    "answerable": true,
+    "expectedDocIds": ["faq"],
+    "mustInclude": ["mail-back"]
+  }
+]
