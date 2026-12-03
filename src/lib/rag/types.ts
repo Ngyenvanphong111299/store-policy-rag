@@ -41,14 +41,25 @@ export interface Citation {
   snippet: string;
 }
 
+export type LlmMode = "minimax" | "gemini" | "offline";
+
+export interface TokenUsage {
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+}
+
 export interface RagAnswer {
   answer: string;
   refused: boolean;
   citations: Citation[];
   retrieved: ScoredChunk[];
-  mode: "gemini" | "offline";
+  mode: LlmMode;
   model: string;
   latencyMs: number;
+  usage?: TokenUsage;
+  providerLatencyMs?: number;
+  estimatedCostUsd?: number;
 }
 
 export interface EvalCase {
@@ -62,6 +73,8 @@ export interface EvalCase {
   /** Substrings that a correct answer must NOT claim */
   mustNotInclude?: string[];
   notes?: string;
+  /** Optional tags for filtering (hard, adversarial, multi-hop, …) */
+  tags?: string[];
 }
 
 export interface EvalResult {
@@ -76,4 +89,8 @@ export interface EvalResult {
   citations: Citation[];
   topDocIds: string[];
   failures: string[];
+  latencyMs?: number;
+  usage?: TokenUsage;
+  estimatedCostUsd?: number | null;
+  error?: string;
 }

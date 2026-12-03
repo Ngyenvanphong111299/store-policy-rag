@@ -21,7 +21,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       ...result,
-      // Don't send full token arrays to the client
       retrieved: result.retrieved.map((chunk) => ({
         id: chunk.id,
         docId: chunk.docId,
@@ -38,17 +37,22 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error(err);
-    return NextResponse.json(
-      { error: "Failed to answer question" },
-      { status: 500 },
-    );
+    const message =
+      err instanceof Error ? err.message : "Failed to answer question";
+    const status = /MINIMAX_API_KEY|GEMINI_API_KEY|missing/i.test(message)
+      ? 400
+      : 500;
+    return NextResponse.json({ error: message }, { status });
   }
 }
 
 export async function GET() {
+  const mode = resolveMode();
   return NextResponse.json({
     ok: true,
-    mode: resolveMode(),
-    hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
+    mode,
+    hasMinimaxKey: Boolean(process.env.MINIMAX_API_KEY?.trim()),
+    hasGeminiKey: Boolean(process.env.GEMINI_API_KEY?.trim()),
+    llmProvider: process.env.LLM_PROVIDER || "(auto)",
   });
 }
